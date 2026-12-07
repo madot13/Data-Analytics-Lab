@@ -62,6 +62,7 @@
     "tags": ["LLM generation", "CV & transcript parsing", "FastAPI", "React"],
     "team": ["Aknur Mansurkhan"],
     "repo": "https://github.com/whiteraay/auto-rec-letter",
+    "demo": "https://rec-letter-xxgf.onrender.com/",
     "order": 8
   },
   {

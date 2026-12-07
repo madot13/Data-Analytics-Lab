@@ -34,6 +34,7 @@ const groups = [
           <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
           <div><h4>{data.title}</h4><p>{data.text}</p>
             {data.source && <a class="text-link" href={data.source.url} target="_blank" rel="noopener noreferrer">Source: {data.source.name} ↗</a>}
+            {data.link && <a class="text-link" href={data.link.url} target="_blank" rel="noopener noreferrer">{data.link.label} ↗</a>}
           </div>
         </li>
       ))}

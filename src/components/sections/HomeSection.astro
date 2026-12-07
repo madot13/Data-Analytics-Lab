@@ -104,6 +104,39 @@ const heroPhotos = [
   <div class="content-section highlight-section">
     <div class="wrap">
       <article class="highlight">
+        <figure class="highlight-photo">
+          <img
+            src="/images/govtech-camp-2026-1280.webp"
+            srcset="/images/govtech-camp-2026-640.webp 640w, /images/govtech-camp-2026-1280.webp 1280w"
+            sizes="(max-width: 1040px) calc(100vw - 40px), 560px"
+            width="1280"
+            height="853"
+            alt="Four MADRID Lab members at GovTech Camp, in front of a neon-lit stage"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div class="highlight-copy">
+          <p class="highlight-kicker">Highlight · November 2026</p>
+          <h2>Second place at GovTech Camp</h2>
+          <p>
+            At the GovTech Camp Demo Day on 11 November, our team took second
+            place in the Open case track with NeoOutcome AI and won 500,000
+            tenge. About 4,000 teams applied; only 200 went through, 20 were
+            selected and 11 reached the final.
+          </p>
+          <p>
+            <a class="highlight-link" href="/blog/govtech-camp-2026/">Read the story</a>
+          </p>
+          <ul class="highlight-people" aria-label="Lab members on the team">
+            <li>Aisulu Igimbayeva</li>
+            <li>Aknur Mansurkhan</li>
+            <li>Abilmansur Alibekov</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="highlight">
         <figure class="highlight-photo" data-gallery aria-roledescription="carousel" aria-label="Research Poster Day photos">
           <div class="highlight-slides">
             <img
@@ -198,7 +231,10 @@ const heroPhotos = [
           {latestNews.map(({ data }) => (
             <li class="news-item">
               <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
-              <div><h3>{data.title}</h3><p>{data.text}</p></div>
+              <div>
+                <h3>{data.title}</h3><p>{data.text}</p>
+                {data.link && <a class="text-link" href={data.link.url} target="_blank" rel="noopener noreferrer">{data.link.label} ↗</a>}
+              </div>
             </li>
           ))}
         </ul>

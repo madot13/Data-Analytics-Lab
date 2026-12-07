@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import ProjectPipeline from "../ProjectPipeline.astro";
 import { socialLinks } from "../../data/site";
 
 interface Props {
@@ -22,10 +23,12 @@ const statusLabels = { ongoing: "Ongoing", completed: "Completed" } as const;
       )}
     </header>
 
+    {projects.length > 0 && <ProjectPipeline />}
+
     {projects.length > 0 ? (
       <div class="projects">
-        {projects.map(({ data }) => (
-          <article class="project">
+        {projects.map(({ id, data }) => (
+          <article class="project" id={`project-${id}`}>
             {(data.status || data.year) && (
               <div class="project-meta">
                 {data.status && <span class:list={["project-status", `is-${data.status}`]}>{statusLabels[data.status]}</span>}

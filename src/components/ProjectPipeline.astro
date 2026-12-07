@@ -1,0 +1,34 @@
+---
+import { pipelineStages } from "../data/pipeline-stages";
+---
+
+<div class="pipeline">
+  <div class="pipeline-top">
+    <div class="pipeline-stage" id="pipelineStage" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/images/lab-pipeline-720.webp" width="720" height="540" />
+        <img src="/images/lab-pipeline-1686.webp" width="1686" height="645" alt="" loading="lazy" decoding="async" />
+      </picture>
+      <canvas id="pipelineCanvas"></canvas>
+    </div>
+    <div class="pipeline-head">
+      <h3>How we work</h3>
+      <p>From real data to a decision people can trust.</p>
+      <a class="text-link" href="/interactive-lab/">Open the full view</a>
+    </div>
+  </div>
+
+  <ol class="pipeline-stages" aria-label="How we work">
+    {pipelineStages.map((stage, index) => (
+      <li data-pipeline-step>
+        <h4><span class="pipeline-num" aria-hidden="true">{index + 1}</span> {stage.name}</h4>
+        <p>{stage.text}</p>
+        {stage.examples.map((example) => <a href={example.href}>{example.label}</a>)}
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  import "../scripts/project-pipeline.js";
+</script>

@@ -55,10 +55,32 @@
     }
   },
   {
+    "id": "recommendation-letter-generator-live",
+    "date": "2026-12-08",
+    "title": "Try our AI Recommendation Letter Generator",
+    "text": "MADRID Lab member Aknur Mansurkhan built a web app that drafts formal recommendation letters for students. A teacher enters the course, grade and TA/RA role, uploads the student's CV and transcript, and the app writes a letter grounded in those documents. The live demo is open to try.",
+    "category": "lab",
+    "link": { "label": "Open the demo", "url": "https://rec-letter-xxgf.onrender.com/" }
+  },
+  {
     "id": "poster-day-2026-best-research",
     "date": "2026-11-13",
     "title": "Best research at SDU Research Poster Day 2026",
     "text": "Aisulu Igimbayeva, Abilmansur Alibekov and Aknur Mansurkhan won best research among SITAM faculty projects at Research Poster Day, organised by the SDU Researchers Club. They presented \"Explainable Machine Learning Framework for Multi-Stage Arterial Hypertension Prediction\".",
+    "category": "lab"
+  },
+  {
+    "id": "govtech-camp-2026-second-place",
+    "date": "2026-11-11",
+    "title": "Second place at GovTech Camp 2026",
+    "text": "Aisulu Igimbayeva, Aknur Mansurkhan and Abilmansur Alibekov took second place in the Open case track of GovTech Camp with NeoOutcome AI and won a prize of 500,000 tenge. About 4,000 teams applied; 200 went through, 20 were selected and 11 reached the final.",
+    "category": "lab"
+  },
+  {
+    "id": "kazdance-g1-ieee-dg-2026",
+    "date": "2026-10-21",
+    "title": "KazDance-G1 presented at IEEE DG 2026 in Astana",
+    "text": "Aknur Mansurkhan, Gulsezim Mukhanbetkul and Adilet Batyrbayev presented their paper \"KazDance-G1: Kara Zhorga Motion Capture and Retargeting for the Unitree G1\" at the 2026 IEEE 3rd International Student Conference on Digital Generation (IEEE DG 2026), held 21–23 October in Astana. The work captures the Kazakh folk dance Kara Zhorga and transfers it to the Unitree G1 humanoid robot.",
     "category": "lab"
   },
   {
