@@ -1,0 +1,65 @@
+---
+// Standalone document on purpose: BaseLayout loads Google Fonts and global.css,
+// and this page must not request anything from a third-party origin.
+// `no-inline` keeps the stylesheet an external file: the CSP blocks inline styles,
+// and Astro inlines small ones by default.
+import stylesUrl from "../styles/interactive-lab.css?url&no-inline";
+import { pipelineStages } from "../data/pipeline-stages";
+import { lab } from "../data/site";
+
+const title = `Interactive Lab | ${lab.name}`;
+const description =
+  "A 3D view of how MADRID Lab works: data, model, validation and decision.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#030915" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href={stylesUrl} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#stages">Skip to pipeline stages</a>
+
+    <header class="bar">
+      <a class="home" href="/">{lab.name}</a>
+      <h1>Interactive Lab</h1>
+      <button class="bloom" id="bloomToggle" type="button" aria-pressed="true" hidden>
+        Bloom
+      </button>
+    </header>
+
+    <main>
+      <div class="stage" id="labStage" data-state="idle">
+        <canvas id="labCanvas" aria-hidden="true"></canvas>
+      </div>
+      <p class="notice" id="labNotice" hidden>
+        The 3D scene needs WebGL 2, which is not available in this browser. The
+        stages are described below.
+      </p>
+
+      <ol class="stages" id="stages" aria-label="Pipeline stages">
+        {pipelineStages.map((stage, index) => (
+          <li>
+            <span class="num" aria-hidden="true">{index + 1}</span>
+            <h2>{stage.name}</h2>
+            <p>{stage.text}</p>
+          </li>
+        ))}
+      </ol>
+    </main>
+
+    <script>
+      import "../scripts/interactive-lab/main.js";
+    </script>
+  </body>
+</html>

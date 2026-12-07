@@ -77,6 +77,7 @@ const news = defineCollection({
     text: z.string(),
     category: z.enum(["lab", "world"]).default("lab"),
     source: z.object({ name: z.string(), url: httpsUrl }).optional(),
+    link: z.object({ label: z.string(), url: httpsUrl }).optional(),
   }),
 });
 

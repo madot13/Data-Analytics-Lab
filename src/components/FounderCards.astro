@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { initials } from "../utils/format";
+
+interface Props {
+  members: CollectionEntry<"members">[];
+}
+
+const { members } = Astro.props;
+const availablePhotos = import.meta.glob("/public/images/members/*.{webp,avif,jpg,jpeg,png}", { query: "?url", import: "default" });
+const photoOf = (id: string, photo?: string | null) =>
+  photo ?? ["webp", "avif", "jpg", "jpeg", "png"]
+    .map((extension) => `/images/members/${id}.${extension}`)
+    .find((path) => `/public${path}` in availablePhotos);
+---
+
+<div class="leader-box">
+  <div class="leader-row">
+    {members.map(({ id, data }) => {
+      const photo = photoOf(id, data.photo);
+      const mono = initials(data.name);
+      return (
+        <article class="leader">
+          <h4>
+            <button class="leader-tab" type="button" aria-expanded="false" aria-controls={`leader-${id}`}>
+              <span class="leader-mono" aria-hidden="true">{mono}</span>
+              <span>{data.name}</span>
+            </button>
+          </h4>
+          <div class="leader-panel" id={`leader-${id}`}>
+            <div class="leader-face">
+              {photo ? (
+                <img src={photo} width="600" height="600" alt={data.name} loading="lazy" decoding="async" />
+              ) : (
+                <span class="init" aria-hidden="true">{mono}</span>
+              )}
+            </div>
+            <div class="leader-holo">
+              <div class="leader-beam" aria-hidden="true"></div>
+              <div class="leader-disc" aria-hidden="true"></div>
+              <div class="leader-card">
+                <p class="leader-name">{data.name}</p>
+                {data.role && <p class="leader-role">{data.role}</p>}
+                <div class="leader-meta">
+                  <span class="leader-founder">Founder</span>
+                  {data.linkedin && (
+                    <a
+                      class="leader-link"
+                      href={data.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${data.name} on LinkedIn`}
+                    >
+                      LinkedIn ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  import "../scripts/founders.js";
+</script>

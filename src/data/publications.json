@@ -30,6 +30,16 @@
     "topics": ["clinical-prediction"]
   },
   {
+    "id": "ieee-dg-2026-kazdance-g1",
+    "year": 2026,
+    "title": "KazDance-G1: Kara Zhorga Motion Capture and Retargeting for the Unitree G1",
+    "authors": "Aknur Mansurkhan, Gulsezim Mukhanbetkul, Adilet Batyrbayev",
+    "venue": "2026 IEEE 3rd International Student Conference on Digital Generation (IEEE DG 2026), Astana, Kazakhstan",
+    "paper": null,
+    "code": null,
+    "topics": ["computer-vision"]
+  },
+  {
     "id": "search-trees-review-2025",
     "year": 2025,
     "title": "Search Trees: A Review and Comparative Study",

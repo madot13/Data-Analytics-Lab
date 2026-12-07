@@ -35,8 +35,8 @@ const topicLabels = new Map(researchTopics.map((topic) => [topic.id, topic.title
       {years.map((year) => (
         <section class="year-block" data-publication-year={year} aria-labelledby={`publication-year-${year}`}>
           <h3 id={`publication-year-${year}`}>{year}</h3>
-          {publications.filter(({ data }) => data.year === year).map(({ data }) => (
-            <article class="publication" data-publication-topics={data.topics.join(" ")}>
+          {publications.filter(({ data }) => data.year === year).map(({ id, data }) => (
+            <article class="publication" id={`publication-${id}`} data-publication-topics={data.topics.join(" ")}>
               <h4>{data.title}</h4>
               <p class="authors">
                 {data.authors}. <span class="venue">{data.venue}</span>, {data.year}.

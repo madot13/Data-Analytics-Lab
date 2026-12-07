@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import MemberCard from "../MemberCard.astro";
+import FounderCards from "../FounderCards.astro";
 
 interface Props {
   members: CollectionEntry<"members">[];
@@ -27,11 +28,15 @@ const groups = [
       const groupMembers = members.filter(({ data }) => data.group === groupId);
       if (groupMembers.length === 0) return null;
       return (
-        <section class="member-group" aria-labelledby={`member-group-${groupId}`}>
+        <section class:list={["member-group", { "is-founders": groupId === "lead" }]} aria-labelledby={`member-group-${groupId}`}>
           <h3 id={`member-group-${groupId}`}>{label}</h3>
-          <div class="members">
-            {groupMembers.map(({ id, data }) => <MemberCard id={id} member={data} />)}
-          </div>
+          {groupId === "lead" ? (
+            <FounderCards members={groupMembers} />
+          ) : (
+            <div class="members">
+              {groupMembers.map(({ id, data }) => <MemberCard id={id} member={data} />)}
+            </div>
+          )}
         </section>
       );
     })}
